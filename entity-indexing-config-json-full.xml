@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- indexing configurations, maybe we can integrate search configurations 
+	here under a search tag -->
+<entity-indexing-config>
+	<!-- Each indexed entity can be configured separately -->
+	<indexed-entity name="brc-nov2025-person" source-type="Person">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="lattesId" source-field="identifier.lattes"/>
+			<index-field name="lattesShortId" source-field="identifier.lattesShort"/>
+			<index-field name="cpf" source-field="identifier.cpf"/>
+			<index-field name="email" source-field="identifier.email"/>
+			<index-field name="orcid" source-field="identifier.orcid"/>
+			<index-field name="researcherID" source-field="identifier.researcherID"/>
+			<index-field name="scopusAuthorID" source-field="identifier.scopusAuthorID"/>
+			<index-field name="cienciaID" source-field="identifier.cienciaID"/>
+			<index-field name="capesId" source-field="identifier.capes"/>
+			<index-field name="openalexId" source-field="identifier.openalex"/>
+			<index-field name="darkId" source-field="identifier.dark"/>
+			<index-field name="otherId" source-field="identifier.other"/>
+			<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+			<index-field name="name_text" source-field="name" type="text"/>
+			<index-field name="name_suggest" source-field="name" type="search_as_you_type"/>
+			<index-field name="name_completion" source-field="name" type="completion"/>
+			<index-field name="alternateName" source-field="alternateName"/>
+			<index-field name="citationName" source-field="citationName"/>
+			<index-field name="gender" source-field="gender"/>
+			<index-field name="birthDate" source-field="birthDate"/>
+			<index-field name="birthCountry" source-field="birthCountry" preferred-values-only="true"/>
+			<index-field name="birthState" source-field="birthState" preferred-values-only="true"/>
+			<index-field name="birthCity" source-field="birthCity" preferred-values-only="true"/>
+			<index-field name="nationality" source-field="nationality"/>
+			<index-field name="researchArea" source-field="researchArea"/>
+			<index-field name="phone" source-field="fone"/>
+			<index-field name="personalURL" source-field="personalURL"/>
+			<index-field name="bio" source-field="miniBiography"/>			
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="affiliation" source-type="OrgUnit" source-relation="Affiliation">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="leaderOf" source-type="ResearchGroup" source-relation="LeaderResearchGroup">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="memberOf" source-type="ResearchGroup" source-relation="MemberResearchGroup">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="authorOf" source-type="Publication" source-relation="Authorship">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+					<index-field name="publicationDate" source-field="publicationDate" filter="newest-date" filter-limit="1" filter-date-format="YYYY"/>
+					<index-field name="year" source-field="year" filter="newest-date" filter-limit="1" filter-date-format="YYYY"/>
+					<index-field name="type" source-field="type"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="advisorOf" source-type="Publication" source-relation="Adivisoring">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="coAdvisorOf" source-type="Publication" source-relation="CoAdivisoring">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="refereeOf" source-type="Publication" source-relation="Referee">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="inventorOf" source-type="Patent" source-relation="Inventor">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="depositorOf" source-type="Patent" source-relation="Depositor">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="creatorOf" source-type="Software" source-relation="Creator">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+	
+	<indexed-entity name="brc-nov2025-orgunit" source-type="OrgUnit">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="brcrisNameId" source-field="identifier.brcrisName"/>
+			<index-field name="rorid" source-field="identifier.ror"/>
+			<index-field name="gridId" source-field="identifier.grid"/>
+			<index-field name="isniId" source-field="identifier.isni"/>
+			<index-field name="wikidataId" source-field="identifier.wikidata"/>
+			<index-field name="fundrefId" source-field="identifier.fundref"/>
+			<index-field name="orgrefId" source-field="identifier.orgref"/>
+			<index-field name="cnpj" source-field="identifier.cnpj"/>
+			<index-field name="cnpqId" source-field="identifier.cnpq"/>
+			<index-field name="capesId" source-field="identifier.capes"/>
+			<index-field name="mecId" source-field="identifier.mec"/>
+			<index-field name="inepId" source-field="identifier.inep"/>
+			<index-field name="ciId" source-field="identifier.ci"/>
+			<index-field name="scopusId" source-field="identifier.scopus"/>
+			<index-field name="ringgoId" source-field="identifier.ringgo"/>
+			<index-field name="otherId" source-field="identifier.other"/>
+			<index-field name="type" source-field="type"/>
+			<index-field name="juridicNature" source-field="juridicNature"/>
+			<index-field name="acronym" source-field="acronym"/>
+			<index-field name="acronym_text" source-field="acronym" type="text"/>
+			<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="name_text" source-field="name" type="text"/>
+			<index-field name="name_suggest" source-field="name" type="search_as_you_type"/>
+			<index-field name="name_completion" source-field="name" type="completion"/>
+			<index-field name="electronicAddress" source-field="electronicAddress"/>
+			<index-field name="latitude" source-field="latitude"/>
+			<index-field name="longitude" source-field="longitude"/>
+			<index-field name="address" source-field= "address"/>
+			<index-field name="city" source-field="city"/>
+			<index-field name="neighborhood" source-field="neighborhood"/>
+			<index-field name="state" source-field="state"/>
+			<index-field name="country" source-field="country"/>
+			<index-field name="cep" source-field="cep"/>
+			<index-field name="phone" source-field="phone"/>
+			<index-field name="websiteUrl" source-field="websiteUrl"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="program" source-type="Program" source-relation="OrgUnitProgram">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="course" source-type="Course" source-relation="CourseOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+					<index-field name="degree" source-field="degree"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="leaderOf" source-type="ResearchGroup" source-relation="LeaderResearchGroupOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="partnerIn" source-type="ResearchGroup" source-relation="PartnerResearchGroupOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="member" source-type="Person" source-relation="Affiliation">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="publisherOf" source-type="Journal" source-relation="JournalOrgUnit">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<!--<indexed-entity name="publication" source-type="Publication" source-relation="ThesisSponsorship">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>-->
+			<indexed-entity name="applicantOf" source-type="Patent" source-relation="Applicant">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+		
+	<indexed-entity name="brc-nov2025-journal" source-type="Journal">
+		<index-fields>
+			<index-field name="issn" source-field="identifier.issn"/>
+			<index-field name="issn_l" source-field="identifier.issn_l"/>
+			<index-field name="openalexId" source-field="identifier.openalex"/>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="title_text" source-field="title" type="text"/>
+			<index-field name="title_suggest" source-field="title" type="search_as_you_type"/>
+			<index-field name="title_completion" source-field="title" type="completion"/>
+			<index-field name="publisherName" source-field="publisher"/>
+			<index-field name="websiteUrl" source-field="websiteURL"/>
+			<index-field name="isOA" source-field="isOa"/>
+			<index-field name="isInDoaj" source-field="isInDoaj"/>
+			<index-field name="apcCost" source-field="apcCost" filter="subfields-format" filter-subfields="apcAmount,apcCurrency" filter-format="%s (%s)"/>
+			<index-field name="countryCode" source-field="countryCode"/>
+			<index-field name="type" source-field="type"/>
+			<index-field name="assessmentArea" source-field="assessmentArea"/>
+			<index-field name="qualis" source-field="qualis"/>
+			<index-field name="keywords" source-field="keywords"/>
+			<index-field name="2yr_mean_citedness" source-field="2yr_mean_citedness"/>
+			<index-field name="h_index" source-field="h_index"/>
+			<index-field name="i10_index" source-field="i10_index"/>
+			<index-field name="googleH5" source-field="googleH5"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="publisher" source-type="OrgUnit" source-relation="JournalOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="publication" source-type="Publication" source-relation="PublisherJournal">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+	
+	<indexed-entity name="brc-nov2025-publication" source-type="Publication">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="doi" source-field="identifier.doi"/>
+			<index-field name="capesId" source-field="identifier.capes"/>
+			<index-field name="bdtdId" source-field="identifier.bdtd"/>
+			<index-field name="oasisbrId" source-field="identifier.oasisbr"/>
+			<index-field name="handleId" source-field="identifier.handle"/>
+			<index-field name="pmcidId" source-field="identifier.pmcid"/>
+			<index-field name="isi-number" source-field="identifier.isi-number"/>
+			<index-field name="scp-number" source-field="identifier.scp-number"/>
+			<index-field name="issn" source-field="identifier.issn"/>
+			<index-field name="isbn" source-field="identifier.isbn"/>
+			<index-field name="darkId" source-field="identifier.dark"/>
+			<index-field name="otherId" source-field="identifier.other"/>
+			<index-field name="type" source-field="type"/>
+			<index-field name="language" source-field="language"/>
+			<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="title_text" source-field="title" type="text"/>
+			<index-field name="title_suggest" source-field="title" type="search_as_you_type"/>
+			<index-field name="title_completion" source-field="title" type="completion"/>
+			<index-field name="subtitle" source-field="subtitle"/>
+			<index-field name="alternativeTitle" source-field="alternativeTitle"/>
+			<index-field name="defenceDate" source-field="defenceDay"/>
+			<index-field name="publicationDate" source-field="publicationDate" filter="newest-date" filter-limit="1" filter-date-format="YYYY"/> <!-- Definido como a data mais recente para lidar com dados incorretos de algumas fontes, como OpenAlex -->
+			<index-field name="degreeDate" source-field="degreeDate" filter="newest-date" filter-limit="1" filter-date-format="YYYY"/>
+			<index-field name="number" source-field="number"/>
+			<index-field name="volume" source-field="volume"/>
+			<index-field name="issue" source-field="issue"/>
+			<index-field name="series" source-field="series"/>
+			<index-field name="edition" source-field="edition"/>
+			<index-field name="startPage" source-field="startPage"/>
+			<index-field name="endPage" source-field="endPage"/>
+			<index-field name="resourceUrl" source-field="resourceUrl"/>
+			<index-field name="rights" source-field="rights"/>
+			<index-field name="license" source-field="license"/>
+			<index-field name="keywords" source-field="keyword"/>
+			<index-field name="abstract" source-field="abstract"/>
+			<index-field name="status" source-field="status"/>
+			<index-field name="coverage" source-field="coverage"/>
+			<index-field name="accessType" source-field="accessType"/>
+			<index-field name="eventName" source-field="eventName"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="sponsorOrgUnit" source-type="OrgUnit" source-relation="ThesisSponsorship">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="author" source-type="Person" source-relation="Authorship">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="advisor" source-type="Person" source-relation="Adivisoring">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="coadvisor" source-type="Person" source-relation="CoAdivisoring">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="journal" source-type="Journal" source-relation="PublisherJournal">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="program" source-type="Program" source-relation="ProgramThesis">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="course" source-type="Course" source-relation="CourseThesis">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+					<index-field name="degree" source-field="degree"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="conference" source-type="Event" source-relation="PublicationEvent">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+	
+	<indexed-entity name="brc-nov2025-course" source-type="Course">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="capesId" source-field="identifier.capes"/>
+			<index-field name="mecId" source-field="identifier.mec"/>
+			<index-field name="inepId" source-field="identifier.inep"/>
+			<index-field name="cnpq" source-field="identifier.cnpq"/>
+			<index-field name="otherId" source-field="identifier.other"/>
+			<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="name_text" source-field="name" type="text"/>
+			<index-field name="name_suggest" source-field="name" type="search_as_you_type"/>
+			<index-field name="name_completion" source-field="name" type="completion"/>
+			<index-field name="degree" source-field="degree"/>
+			<index-field name="type" source-field="type"/>
+			<index-field name="startDate" source-field="startDate"/>
+			<index-field name="endDate" source-field="endDate"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="program" source-type="Program" source-relation="IsProgramOf">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="orgUnit" source-type="OrgUnit" source-relation="CourseOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="publication" source-type="Publication" source-relation="CourseThesis">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+	
+	<indexed-entity name="brc-nov2025-program" source-type="Program">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="capesId" source-field="identifier.capes"/>
+			<index-field name="cnpqId" source-field="identifier.cnpq"/>
+			<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="name_text" source-field="name" type="text"/>
+			<index-field name="name_suggest" source-field="name" type="search_as_you_type"/>
+			<index-field name="name_completion" source-field="name" type="completion"/>
+			<index-field name="capesArea" source-field="researchArea.capes"/> 
+			<index-field name="cnpqArea" source-field="researchArea.cnpq"/> 
+			<index-field name="evaluationArea" source-field="evaluationArea"/> 
+			<index-field name="phone" source-field="phone"/>
+			<index-field name="email" source-field="email"/>
+			<index-field name="websiteUrl" source-field="websiteUrl"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="course" source-type="Course" source-relation="IsProgramOf">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+					<index-field name="degree" source-field="degree"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="orgUnit" source-type="OrgUnit" source-relation="OrgUnitProgram">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="publication" source-type="Publication" source-relation="ProgramThesis">
+				<index-fields>
+					<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="title_text" source-field="title" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+	
+	<indexed-entity name="brc-nov2025-patent" source-type="Patent">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="lattesId" source-field="identifier.lattes"/>
+			<index-field name="espacenetId" source-field="identifier.espacenet"/>
+			<index-field name="resourceUrl" source-field="resourceUrl"/>
+			<index-field name="kindCode" source-field="kindCode"/>
+			<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="title_text" source-field="title" type="text"/>
+			<index-field name="title_suggest" source-field="title" type="search_as_you_type"/>
+			<index-field name="title_completion" source-field="title" type="completion"/>
+			<index-field name="depositDate" source-field="depositDate" filter="newest-date" filter-limit="1"  filter-date-format="YYYY"/>
+			<index-field name="publicationDate" source-field="publicationDate" filter="newest-date" filter-limit="1"  filter-date-format="YYYY"/>
+			<index-field name="countryCode" source-field="countryCode"/>
+			<index-field name="IPCclassification" source-field="classification.ipc" filter="subfields-format" filter-subfields="text" filter-format="%s"/> <!-- Mantendo apenas o subcampo text, que já é uma concatenação dos demais campos -->
+			<index-field name="CPCclassification" source-field="classification.cpc" filter="subfields-format" filter-subfields="text" filter-format="%s"/> <!-- Mantendo apenas o subcampo text, que já é uma concatenação dos dois campos -->
+			<index-field name="abstract" source-field="abstract"/>
+			<index-field name="originatesFrom" source-field="originatesFrom"/>
+			<index-field name="alternateId" source-field="alternateIdentifier" filter="subfields-format" filter-subfields="status,format,country,number,kind" filter-format="%s/%s/%s/%s/%s"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="inventor" source-type="Person" source-relation="Inventor">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="depositor" source-type="Person" source-relation="Depositor">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="applicant" source-type="OrgUnit" source-relation="Applicant">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+	
+	<indexed-entity name="brc-nov2025-software" source-type="Software">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="inpiId" source-field="identifier.inpi"/>
+			<index-field name="title" source-field="title" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="title_text" source-field="title" type="text"/>
+			<index-field name="title_suggest" source-field="title" type="search_as_you_type"/>
+			<index-field name="title_completion" source-field="title" type="completion"/>
+			<index-field name="releaseYear" source-field="releaseYear"/>
+			<index-field name="language" source-field="language"/>
+			<index-field name="registrationCountry" source-field="registrationCountry"/>
+			<index-field name="kind" source-field="kind"/>
+			<index-field name="environment" source-field="environment"/>
+			<index-field name="availability" source-field="availability"/>
+			<index-field name="description" source-field="description"/>
+			<index-field name="fundingInstitution" source-field="fundingInstitution"/>
+			<index-field name="platform" source-field="platform"/>
+			<index-field name="additionalInfo" source-field="additionalInformation"/>
+			<index-field name="keywords" source-field="keyword"/>
+			<index-field name="activitySector" source-field="activitySector"/>
+			<index-field name="depositDate" source-field="depositDate"/>
+			<index-field name="concessionDate" source-field="concessionDate"/>
+			<index-field name="registrationInstitution" source-field="registrationInstitution"/>
+			<index-field name="inpiUrl" source-field="urlINPI"/>
+			<index-field name="owner" source-field="owner"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="creator" source-type="Person" source-relation="Creator">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+			
+	<indexed-entity name="brc-nov2025-group" source-type="ResearchGroup">
+		<index-fields>
+			<index-field name="brcrisId" source-field="identifier.brcris"/>
+			<index-field name="dgpId" source-field="identifier.dgp"/>
+			<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+			<index-field name="name_text" source-field="name" type="text"/>
+			<index-field name="name_suggest" source-field="name" type="search_as_you_type"/>
+			<index-field name="name_completion" source-field="name" type="completion"/>
+			<index-field name="description" source-field="description"/>
+			<index-field name="status" source-field="status"/>
+			<index-field name="creationYear" source-field="creationYear"/>
+			<index-field name="url" source-field="URL"/>
+			<index-field name="researchLine" source-field="researchLine"/>
+			<index-field name="keywords" source-field="keyword"/>
+			<index-field name="knowledgeArea" source-field="knowledgeArea"/>
+			<index-field name="applicationSector" source-field="applicationSector"/>
+			<index-field name="equipment" source-field="equipment"/>
+			<index-field name="software" source-field="software"/>
+		</index-fields>
+		<index-nested-entities>
+			<indexed-entity name="member" source-type="Person" source-relation="MemberResearchGroup">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="leaderResearcher" source-type="Person" source-relation="LeaderResearchGroup">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" filter-regex-clean=",\s|Prof(a)*(\.)*|PROF(A)*(\.)*|Dr(a)*(\.)*|DR(A)*(\.)*|ª(\.)*|\?+" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="leaderOrgUnit" source-type="OrgUnit" source-relation="LeaderResearchGroupOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+			<indexed-entity name="partner" source-type="OrgUnit" source-relation="PartnerResearchGroupOrgUnit">
+				<index-fields>
+					<index-field name="name" source-field="name" filter="longest-string" filter-limit="1" preferred-values-only="true"/>
+					<index-field name="name_text" source-field="name" type="text"/>
+				</index-fields>
+			</indexed-entity>
+		</index-nested-entities>
+	</indexed-entity>
+</entity-indexing-config>
